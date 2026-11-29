@@ -25,11 +25,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "chronicle";
-  version = "1.17.0";
+  version = "1.18.1";
 
   src = fetchurl {
     url = "https://github.com/AniviaFlome/chronicle/releases/download/v${finalAttrs.version}/chronicle-linux-v${finalAttrs.version}.tar.gz";
-    hash = "sha256-jH0/rF/k/q+AbacZ2jjWHFVqN7B2Gw+DsXBw+C1m/0U=";
+    hash = "sha256-Cyb43BWPxL4NAaY+khgNNRnBSXUxu9iez57kzBpUMt8=";
   };
 
   icon = fetchurl {
