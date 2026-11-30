@@ -9,16 +9,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "appium-mcp";
-  version = "2.1.1";
+  version = "2.1.2";
 
   src = fetchFromGitHub {
     owner = "appium";
     repo = "appium-mcp";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-6ZevrY8+XVUg1CU4cPM/76HkU4Q2Qyq5lKAj1ljAGQE=";
+    hash = "sha256-lYem77OCn20D9KcPbgshKN3GH0Ldc24YGswnFgbgFRE=";
   };
 
-  npmDepsHash = "sha256-SZKzDPpKtdYv3bNcVYpdeQEbvVt2n7hR42u7/7wjnIU=";
+  npmDepsHash = "sha256-+OxedbE6/IYXi+vSzek/veX5e1osdUyImm3oXxwdZt8=";
 
   nodejs = nodejs_24;
 
