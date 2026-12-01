@@ -9,16 +9,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "mobile-mcp";
-  version = "1.0.20";
+  version = "1.0.21";
 
   src = fetchFromGitHub {
     owner = "mobile-next";
     repo = "mobile-mcp";
     rev = "${finalAttrs.version}";
-    hash = "sha256-mhoyCrebFF2VUqxp9RHEAQd4Tf70+dsTfu3sJYUHSc0=";
+    hash = "sha256-j/JTRBomJMz7wG8I5hzj5m11LK+zRMNcZP6dXOI90lc=";
   };
 
-  npmDepsHash = "sha256-gSq24bJosr3hyG+i8mPnWt8U5M6C79S6fZab2wKHCwM=";
+  npmDepsHash = "sha256-fjrDLcyWx7IGvDLZIpo1jjPSTzm0eMsX6ap7KviCFMk=";
 
   nodejs = nodejs_24;
 
