@@ -43,6 +43,7 @@ My nix packages repository.
 
 | Package                                                      | Description                                                              |
 | ------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| [anthropic-skills](https://github.com/anthropics/skills)     | Anthropic's official Agent Skills (skill-creator, docx, pdf, pptx, xlsx and more) |
 | [caveman-skills](https://github.com/JuliusBrussee/caveman)    | Token-efficient AI agent skills (caveman-commit, caveman-help and friends) |
 | [i-have-adhd](https://github.com/ayghri/i-have-adhd)             | ADHD-friendly output style for AI coding agents (opencode plugin + skill) |
 | [impeccable](https://github.com/pbakaus/impeccable)           | Design skills, commands, and anti-pattern detection for AI coding agents |

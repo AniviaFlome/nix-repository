@@ -53,6 +53,7 @@ in
   impeccable = pkgs.callPackage ./pkgs/impeccable { };
   caveman-skills = pkgs.callPackage ./pkgs/caveman-skills { };
   matt-pocock-skills = pkgs.callPackage ./pkgs/matt-pocock-skills { };
+  anthropic-skills = pkgs.callPackage ./pkgs/anthropic-skills { };
   i-have-adhd = pkgs.callPackage ./pkgs/i-have-adhd { };
   nuvio = pkgs.callPackage ./pkgs/nuvio { };
   dota2-rpc-client = pkgs.callPackage ./pkgs/dota2-rpc-client { };
