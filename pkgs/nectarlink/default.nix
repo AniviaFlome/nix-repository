@@ -65,16 +65,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "nectarlink";
-  version = "0.1.5";
+  version = "0.1.6";
 
   src = fetchFromGitHub {
     owner = "thtbee";
     repo = "nectarlink";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-oWF3norm4REu361QIULK4gp5zxOfOeeBGNifZrRUWvQ=";
+    hash = "sha256-l/b7qZDpR5wkKxbVCbGdbKed4CGbrKAdgsz6NIDdBoQ=";
   };
 
-  cargoHash = "sha256-l5QkWvxSSP5/gflHjUaNcNvIpNPFZltBbCGLb4Uj3BA=";
+  cargoHash = "sha256-YKW+XhgpWT65uPuG/JpeRzBKn2bYwIrWtHZF4lNSe40=";
 
   nativeBuildInputs = [
     pkg-config
