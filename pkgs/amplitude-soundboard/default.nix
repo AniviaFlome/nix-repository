@@ -11,11 +11,11 @@
 
 let
   pname = "amplitude-soundboard";
-  version = "2.17.0";
+  version = "2.18.0";
 
   src = fetchurl {
     url = "https://github.com/dan0v/AmplitudeSoundboard/releases/download/${version}/Amplitude_Soundboard-x86_64.AppImage";
-    hash = "sha256-6pxjmUgChgIuJtOTW2PwvPiLVhT4z2fLT+SOABCccvs=";
+    hash = "sha256-r/Yb1V68iPPztBdmE0JtB7/S1NUDauVaszHJNRYQ1HM=";
   };
 
   bassShim = runCommand "amplitude-bass-shim" { nativeBuildInputs = [ stdenv.cc ]; } ''
