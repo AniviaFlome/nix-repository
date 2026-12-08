@@ -7,11 +7,11 @@
 
 let
   pname = "handy";
-  version = "0.10.2";
+  version = "0.10.3";
 
   src = fetchurl {
     url = "https://github.com/cjpais/Handy/releases/download/v${version}/Handy_${version}_amd64.AppImage";
-    hash = "sha256-F8XxpKM/nExcI0oITMCq92bzpbYmYuAtcOURYYAKzhc=";
+    hash = "sha256-SuKFQhhq3I6MKiy7xI22sLJfzmE5GiTkTYCg2shaeJE=";
   };
 
   appimageContents = appimageTools.extract {
