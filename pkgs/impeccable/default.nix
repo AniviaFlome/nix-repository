@@ -7,13 +7,13 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "impeccable";
-  version = "4.13.5";
+  version = "4.13.6";
 
   src = fetchFromGitHub {
     owner = "pbakaus";
     repo = "impeccable";
     tag = "skill-v${finalAttrs.version}";
-    hash = "sha256-JQoUnvwODpy83OvwSPPhC9rW/1Ykxx8zfuny59TttYA=";
+    hash = "sha256-S1pEfGonQrVFQOi+LMcarWuy/5BKd60506Uzx7O+fk8=";
   };
 
   dontConfigure = true;
