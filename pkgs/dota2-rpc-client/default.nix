@@ -11,11 +11,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "dota2-rpc-client";
-  version = "1.0.12";
+  version = "1.0.13";
 
   src = fetchzip {
     url = "https://github.com/andsfonseca/dota2-rpc-client/releases/download/v${finalAttrs.version}/dota2-rpc-client-linux.zip";
-    hash = "sha256-x/wF6z7PrJFiSxdfeEShesgY0m+Gvqpid0YhfIrMx2s=";
+    hash = "sha256-iL+SNt30gDrb4BGTTxFCZOqFg/Uqjv80W8128nuXNpQ=";
     stripRoot = false;
   };
 

@@ -7,13 +7,13 @@
 
 buildLua {
   pname = "keybind-visualizer";
-  version = "0-unstable-2026-10-28";
+  version = "0-unstable-2026-12-10";
 
   src = fetchFromGitHub {
     owner = "v-amorim";
     repo = "moonlight-mpv";
-    rev = "abb438ae85d2620e3556f7cbc1ef677cdee86aaf";
-    hash = "sha256-WcR+29DBSrrBs1tRUeBEcHWz02VJrdb2mRYp7MjNcqE=";
+    rev = "267bb1edecf9988a22a607fa109fc1e9043b4b03";
+    hash = "sha256-pSQ9nlbKpSPxKkPbr2Xg7wSvu9z/QK0jzn097XDD3Go=";
   };
 
   installPhase = ''

@@ -33,27 +33,27 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "agent-device";
-  version = "0.21.48";
+  version = "0.22.0";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/agent-device/-/agent-device-${finalAttrs.version}.tgz";
-    hash = "sha256-1chVRGD4ERD0DORvacKiJFNpnv2d9Hi+XIqxspxHQT8=";
+    hash = "sha256-eor7EKx1dVZ/uHJIlMnPH/4KUJF+unLpHgpu/P7s630=";
   };
 
   sourceRoot = "package";
 
   skill-agent-device =
     mkSkill finalAttrs.version "agent-device"
-      "sha256-Lov+wp+l3d8a1XBtdbEUQywlny15C9OrggIg+1gKpP8=";
+      "sha256-tQrJxwXJuJAYl/TecQYpuJC6jg8zeeSgxxr4lymULqI=";
   skill-android-emulator =
     mkSkill finalAttrs.version "android-emulator"
-      "sha256-qqqt/Dukpl6lYb/5gm8ii4Wa0rUck8JEPcXljAwcjJs=";
+      "sha256-Xtq1JKrOpwzlmpjPKgXmMwL4zZMifOSPK4M9Rfm8PcA=";
   skill-dogfood =
     mkSkill finalAttrs.version "dogfood"
-      "sha256-6dmgI+AhWg0wNWTk9dWAJTSmyk6YhnQdGfBZ4laZnrc=";
+      "sha256-mHhc7q9/JcDE9Dke2xUErQrWM1MJyMfIEvzGCWGFxOk=";
   skill-ios-simulator =
     mkSkill finalAttrs.version "ios-simulator"
-      "sha256-AFHpzqvEMOEzyGAM3zwx9Jhezc/Y2f6Kj+3gjL65psA=";
+      "sha256-Pn3G79fdVOtfiF0H/oAT4XzLquFzWe8PIHfrV8uyLWE=";
 
   nativeBuildInputs = [
     makeWrapper
