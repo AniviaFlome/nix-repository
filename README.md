@@ -31,6 +31,7 @@ My nix packages repository.
 | [osu-beatmap-manager](https://github.com/AniviaFlome/osu-beatmap-manager)  | osu! Beatmap Manager                                                                                  |
 | [reddit-mcp-buddy](https://github.com/karanb192/reddit-mcp-buddy)          | Clean, LLM-optimized Reddit MCP server. Browse posts, search content, analyze users                    |
 | [soda](https://github.com/bottlesdevs/wine)                                | Prebuilt Soda Wine runner for Bottles (Valve Wine with Proton, TKG and GE patches)                    |
+| [tear](https://github.com/anomalyco/tear)                                 | Deterministic simulation and model-based testing. Verify your code.                                    |
 | [torrra](https://github.com/stabldev/torrra)                               | A Python CLI tool to search and download torrents                                                     |
 | [turkanime-cli](https://github.com/KebabLord/turkanime-indirici)           | Türk Anime python kütüphanesi ve tarayıcısı                                                           |
 | [turkanime-gui](https://github.com/barkeser2002/turkanime-gui)             | Türkanime video oynatıcı ve indirici (GUI)                                                            |

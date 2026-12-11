@@ -59,6 +59,7 @@ in
   dota2-rpc-client = pkgs.callPackage ./pkgs/dota2-rpc-client { };
   agent-device = pkgs.callPackage ./pkgs/agent-device { };
   browse = pkgs.callPackage ./pkgs/browse { inherit mkMultiArchUpdateScript; };
+  tear = pkgs.callPackage ./pkgs/tear { inherit mkMultiArchUpdateScript; };
   nectarlink = pkgs.callPackage ./pkgs/nectarlink { };
 
   mpvScripts =
