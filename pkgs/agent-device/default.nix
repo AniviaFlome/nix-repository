@@ -33,11 +33,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "agent-device";
-  version = "0.22.0";
+  version = "0.22.2";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/agent-device/-/agent-device-${finalAttrs.version}.tgz";
-    hash = "sha256-eor7EKx1dVZ/uHJIlMnPH/4KUJF+unLpHgpu/P7s630=";
+    hash = "sha256-DPcBF0l4u1ugGPhz6T1SV/uASEnYy7uNPwM+R+laUUU=";
   };
 
   sourceRoot = "package";
@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
       "sha256-Xtq1JKrOpwzlmpjPKgXmMwL4zZMifOSPK4M9Rfm8PcA=";
   skill-dogfood =
     mkSkill finalAttrs.version "dogfood"
-      "sha256-mHhc7q9/JcDE9Dke2xUErQrWM1MJyMfIEvzGCWGFxOk=";
+      "sha256-WWwHViOcHseVoWRaswK02K1VZY5SSWpo3fhK9EYoSD4=";
   skill-ios-simulator =
     mkSkill finalAttrs.version "ios-simulator"
       "sha256-Pn3G79fdVOtfiF0H/oAT4XzLquFzWe8PIHfrV8uyLWE=";
