@@ -3,12 +3,16 @@
 }:
 
 let
+  alass = pkgs.callPackage ./pkgs/alass { };
   hyprism-unwrapped = pkgs.callPackage ./pkgs/hyprism/unwrapped.nix { };
   mkMultiArchUpdateScript = pkgs.callPackage ./scripts/multi-arch-update-script.nix { };
+  suba = pkgs.callPackage ./pkgs/suba { };
 in
 {
   modules = import ./modules;
   overlays = import ./overlays;
+
+  inherit alass suba;
 
   proton-cachyos = pkgs.callPackage ./pkgs/proton-cachyos { };
   waha-tui = pkgs.callPackage ./pkgs/waha-tui { };
@@ -81,6 +85,9 @@ in
       file-browser = callMpvScript ./pkgs/mpvScripts/file-browser;
       keybind-visualizer = callMpvScript ./pkgs/mpvScripts/keybind-visualizer;
       sub-seek = callMpvScript ./pkgs/mpvScripts/sub-seek;
-      subsync = callMpvScript ./pkgs/mpvScripts/subsync;
+      subsync = pkgs.callPackage ./pkgs/mpvScripts/subsync {
+        inherit (pkgs.mpvScripts) buildLua;
+        inherit alass suba;
+      };
     };
 }

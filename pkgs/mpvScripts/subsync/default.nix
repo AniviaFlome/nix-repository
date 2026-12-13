@@ -3,9 +3,13 @@
   buildLua,
   fetchFromGitHub,
   ffmpeg,
+  alass,
+  suba,
   ffsubsync,
   nix-update-script,
-  withFfsubsync ? false,
+  withSuba ? true,
+  withAlass ? true,
+  withFfsubsync ? true,
 }:
 
 buildLua {
@@ -19,12 +23,16 @@ buildLua {
     hash = "sha256-yzhE/wtvLzpBAobGzlIeCq/0V3zng4CW9hcnCOndHCY=";
   };
 
-  runtime-dependencies = lib.optional withFfsubsync ffsubsync;
+  runtime-dependencies =
+    lib.optional withSuba suba ++ lib.optional withAlass alass ++ lib.optional withFfsubsync ffsubsync;
 
   installPhase = ''
     runHook preInstall
     install -Dm644 subsync/*.lua -t $out/share/mpv/scripts/subsync
     substituteInPlace $out/share/mpv/scripts/subsync/main.lua \
+      ${lib.optionalString withSuba ''--replace-fail 'suba_path = "suba",' 'suba_path = "${lib.getExe suba}",' \''}
+      ${lib.optionalString withAlass ''--replace-fail 'alass_path = "",' 'alass_path = "${lib.getExe alass}",' \''}
+      ${lib.optionalString withFfsubsync ''--replace-fail 'ffsubsync_path = "ffsubsync",' 'ffsubsync_path = "${lib.getExe ffsubsync}",' \''}
       --replace-fail 'ffmpeg_path = "ffmpeg",' 'ffmpeg_path = "${lib.getExe ffmpeg}",'
     runHook postInstall
   '';

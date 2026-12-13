@@ -10,6 +10,7 @@ My nix packages repository.
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
 | [agent-device](https://github.com/callstack/agent-device)                                       | Open source device layer for AI coding agents: CLI, MCP server, and typed Node.js API to control mobile, web, TV, and desktop apps |
 | [agent-workspace-linux](https://github.com/agent-sh/agent-workspace-linux) | Isolated Linux desktop workspaces for AI agents                                                       |
+| [alass](https://github.com/kaegi/alass)                                    | Automatic Language-Agnostic Subtitle Synchronization                                                  |
 | [amplitude-soundboard](https://github.com/dan0v/AmplitudeSoundboard)       | A sleek, cross-platform soundboard                                                                    |
 | [anitr-cli](https://github.com/axrona/anitr-cli)                           | Terminalde Türkçe altyazılı anime arama ve izleme aracı                                               |
 | [appium-mcp](https://github.com/appium/appium-mcp)                         | Intelligent MCP server providing AI assistants with tools for Appium mobile automation                |
@@ -31,6 +32,7 @@ My nix packages repository.
 | [osu-beatmap-manager](https://github.com/AniviaFlome/osu-beatmap-manager)  | osu! Beatmap Manager                                                                                  |
 | [reddit-mcp-buddy](https://github.com/karanb192/reddit-mcp-buddy)          | Clean, LLM-optimized Reddit MCP server. Browse posts, search content, analyze users                    |
 | [soda](https://github.com/bottlesdevs/wine)                                | Prebuilt Soda Wine runner for Bottles (Valve Wine with Proton, TKG and GE patches)                    |
+| [suba](https://github.com/xy3/suba)                                        | Fix out-of-sync subtitles automatically with speech-timing alignment and Whisper                      |
 | [tear](https://github.com/anomalyco/tear)                                 | Deterministic simulation and model-based testing. Verify your code.                                    |
 | [torrra](https://github.com/stabldev/torrra)                               | A Python CLI tool to search and download torrents                                                     |
 | [turkanime-cli](https://github.com/KebabLord/turkanime-indirici)           | Türk Anime python kütüphanesi ve tarayıcısı                                                           |
