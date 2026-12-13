@@ -6,13 +6,13 @@
 }:
 buildLua {
   pname = "mpv-cheatsheet";
-  version = "0-unstable-2026-11-27";
+  version = "0-unstable-2026-12-13";
 
   src = fetchFromGitHub {
     owner = "AniviaFlome";
     repo = "mpv-scripts";
-    rev = "0070e15673d9689d73ac139960d5a26211b89bc3";
-    hash = "sha256-v0nZcNWcky7KDnNCpAUJdkb/FE2BIoa7i6dNu5F8I5M=";
+    rev = "23f7a9902ee04fdc929920eb2c9867588cacfe90";
+    hash = "sha256-yzhE/wtvLzpBAobGzlIeCq/0V3zng4CW9hcnCOndHCY=";
   };
 
   installPhase = ''

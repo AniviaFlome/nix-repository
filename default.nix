@@ -81,5 +81,6 @@ in
       file-browser = callMpvScript ./pkgs/mpvScripts/file-browser;
       keybind-visualizer = callMpvScript ./pkgs/mpvScripts/keybind-visualizer;
       sub-seek = callMpvScript ./pkgs/mpvScripts/sub-seek;
+      subsync = callMpvScript ./pkgs/mpvScripts/subsync;
     };
 }

@@ -79,6 +79,7 @@ My nix packages repository.
 | [mpvScripts.mpv-translate](https://github.com/mpv-easy/mpv-easy)                                         | Real-time subtitle translation for mpv                                                     |
 | [mpvScripts.reset-all](https://github.com/v-amorim/moonlight-mpv)                                        | Puts mpv playback back to a fresh-start state without reloading the file                   |
 | [mpvScripts.sub-seek](https://github.com/v-amorim/mpv)                                                   | Fullscreen, clickable list of every subtitle line for mpv, with seeking on selection       |
+| [mpvScripts.subsync](https://github.com/AniviaFlome/mpv-scripts/tree/main/subsync)                       | Multi-backend subtitle synchronizer for mpv with an interactive ASS OSD overlay GUI        |
 | [mpvScripts.subtitle-sync](https://github.com/AniviaFlome/mpv-scripts)                                   | MPV script to mark subtitle start times and calculate the difference between them          |
 | [mpvScripts.subtitle-translate](https://github.com/AniviaFlome/mpv-scripts/tree/main/subtitle-translate) | MPV script that translates subtitles on screen with dictionary popups                      |
 | [mpvScripts.whisper-subs](https://github.com/GhostNaN/whisper-subs)                                      | WhisperSubs is a mpv lua script to generate subtitles at runtime with whisper.cpp on Linux |
