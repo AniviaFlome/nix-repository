@@ -32,11 +32,11 @@
 
 stdenv.mkDerivation {
   pname = "cake-wallet";
-  version = "6.4.4";
+  version = "6.6.1";
 
   src = fetchurl {
-    url = "https://github.com/cake-tech/cake_wallet/releases/download/v6.4.4/Cake_Wallet_v6.4.4_Linux.tar.xz";
-    hash = "sha256-wkMQuPChEVgOWfOLSM/UD2bG5DU9dim+44sEnla5ECU=";
+    url = "https://github.com/cake-tech/cake_wallet/releases/download/v6.6.1/Cake_Wallet_v6.6.1_Linux.tar.xz";
+    hash = "sha256-ylqK32UoAkbCkMn8LKehYMb4fAufNaXTjXb5mVCZXFw=";
   };
 
   nativeBuildInputs = [
@@ -48,6 +48,10 @@ stdenv.mkDerivation {
   dontConfigure = true;
   dontBuild = true;
   preferLocalBuild = true;
+
+  # libdartjni.so links libjvm.so, but the JVM is dlopen()ed at runtime
+  # (Flutter/Dart JNI) and isn't needed to launch the app.
+  autoPatchelfIgnoreMissingDeps = [ "libjvm.so" ];
 
   buildInputs = [
     gtk3
