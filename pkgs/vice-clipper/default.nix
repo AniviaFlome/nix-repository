@@ -22,14 +22,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "vice-clipper";
-  version = "2.19.1";
+  version = "2.21.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "eklonofficial";
     repo = "Vice";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-3JDA0d+CCYfgbAE7mW0ljL+DaHelJDny+7h66OwU5jc=";
+    hash = "sha256-DV3rhjQ6vepMdmnxDkCd8t2mUSkYmyMT6JkpHoMFDT0=";
   };
 
   build-system = with python3Packages; [ setuptools ];
