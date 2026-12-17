@@ -33,18 +33,18 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "agent-device";
-  version = "0.22.4";
+  version = "0.22.5";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/agent-device/-/agent-device-${finalAttrs.version}.tgz";
-    hash = "sha256-grRgi7DhrTGKxEI+o0iVvnmj2SFofMyrb7E2ygAi6mw=";
+    hash = "sha256-O4mw3gx+SeyAryBtO0WRqV9jefczYKFZ8VwVq/r4l/A=";
   };
 
   sourceRoot = "package";
 
   skill-agent-device =
     mkSkill finalAttrs.version "agent-device"
-      "sha256-SjsybrK+aDoqaUdhudj0h31jtzJh7KCITq8c2RqSGE4=";
+      "sha256-L6nEIdct6ed4W+QVqMSN7DGgdSanapxL/krohgtU6Ys=";
   skill-android-emulator =
     mkSkill finalAttrs.version "android-emulator"
       "sha256-Xtq1JKrOpwzlmpjPKgXmMwL4zZMifOSPK4M9Rfm8PcA=";

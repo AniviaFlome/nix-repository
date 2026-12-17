@@ -32,11 +32,11 @@
 
 stdenv.mkDerivation {
   pname = "cake-wallet";
-  version = "6.6.1";
+  version = "6.7.0";
 
   src = fetchurl {
-    url = "https://github.com/cake-tech/cake_wallet/releases/download/v6.6.1/Cake_Wallet_v6.6.1_Linux.tar.xz";
-    hash = "sha256-ylqK32UoAkbCkMn8LKehYMb4fAufNaXTjXb5mVCZXFw=";
+    url = "https://github.com/cake-tech/cake_wallet/releases/download/v6.7.0/Cake_Wallet_v6.7.0_Linux.tar.xz";
+    hash = "sha256-Zr5smk2nLtZTFu4HW4Xt+CagjD9ygQO3E8U8qM/QBfY=";
   };
 
   nativeBuildInputs = [
