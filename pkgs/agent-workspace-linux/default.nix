@@ -22,7 +22,9 @@
   imagemagick,
   xclip,
   bubblewrap,
+  kdePackages,
   mkMultiArchUpdateScript,
+  withKwin ? false,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -70,20 +72,25 @@ stdenv.mkDerivation (finalAttrs: {
 
     wrapProgram $out/bin/agent-workspace-linux \
       --prefix PATH : "${
-        lib.makeBinPath [
-          xvfb
-          xorg-server
-          xauth
-          xdpyinfo
-          xprop
-          xwininfo
-          openbox
-          xdotool
-          ffmpeg
-          imagemagick
-          xclip
-          bubblewrap
-        ]
+        lib.makeBinPath (
+          [
+            xvfb
+            xorg-server
+            xauth
+            xdpyinfo
+            xprop
+            xwininfo
+            openbox
+            xdotool
+            ffmpeg
+            imagemagick
+            xclip
+            bubblewrap
+          ]
+          # Keep kwin_wayland ahead of /run/wrappers/bin: Plasma's NixOS
+          # security wrapper fails under agent-workspace's NoNewPrivs.
+          ++ lib.optionals withKwin [ kdePackages.kwin ]
+        )
       }" \
       --prefix LD_LIBRARY_PATH : "${
         lib.makeLibraryPath [
