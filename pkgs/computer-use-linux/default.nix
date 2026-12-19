@@ -94,7 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
       file = "pkgs/computer-use-linux/default.nix";
       extraSystems = [ "aarch64-linux" ];
       extraArgs = [
-        "--override-filename=pkgs/computer-use-linux/default.nix"
         "--subpackage=cosmicSrc"
         "--subpackage=skillSrc"
       ];

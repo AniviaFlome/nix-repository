@@ -25,7 +25,7 @@ writeShellScript "multi-arch-update-${baseNameOf (dirOf file)}" ''
   attr="''${UPDATE_NIX_ATTR_PATH:?UPDATE_NIX_ATTR_PATH must be set}"
 
   before=$(${coreutils}/bin/sha256sum "$file")
-  ${lib.getExe nix-update} "$attr" ${nixUpdateArgs}
+  ${lib.getExe nix-update} "$attr" --override-filename "$file" ${nixUpdateArgs}
   after=$(${coreutils}/bin/sha256sum "$file")
 
   if [ "$before" = "$after" ] && [ -z "''${FORCE_MULTI_ARCH_REFRESH:-}" ]; then
