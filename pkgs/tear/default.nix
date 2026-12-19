@@ -17,15 +17,15 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "tear";
-  version = "0.3.1";
+  version = "0.4.0";
 
   src = fetchurl {
     url = "https://github.com/anomalyco/tear/releases/download/v${finalAttrs.version}/tear-${finalAttrs.version}-${target}.tar.gz";
     hash =
       {
-        x86_64-unknown-linux-gnu = "sha256-iWEJV4ZKvn5kxxL7n8h+UUdrIJkOXQLfgCTjddSUWnk=";
-        aarch64-unknown-linux-gnu = "sha256-kMEbE7tmJm+rGid5LrBerTB87TkjbIhLnDzFu7goXj0=";
-        aarch64-apple-darwin = "sha256-sGJkydW9PZye6BvDU9/Mx2NOzG6SuFoBmGcrsbYM0Xg=";
+        x86_64-unknown-linux-gnu = "sha256-LxudEEt/iMQSz9HJAPZdlN+jFUgU7Jeax2latKGUttU=";
+        aarch64-unknown-linux-gnu = "sha256-IKNYj6t8Dj53QP+wi4ikmQL/aN8IeWCwdfJFMsnx8iA=";
+        aarch64-apple-darwin = "sha256-+3cyUXO4Zgu1OV4N6kEiLUsGXBCdDjheFF+RwEivNg4=";
       }
       .${target};
   };
@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   skillSrc = fetchurl {
     url = "https://raw.githubusercontent.com/anomalyco/tear/v${finalAttrs.version}/skills/tear/SKILL.md";
-    hash = "sha256-O1jXSmOofD7ExB/1O/TLXzWLUhKDOEFUbBFCZ3mIWVo=";
+    hash = "sha256-iUeYo0MZ+TYaG3fhpTzY797QZrCaH/vkPtjvqmesX2c=";
   };
 
   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
