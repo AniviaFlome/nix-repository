@@ -31,6 +31,6 @@ jobs:
           commit_user_name: github-actions[bot]
           commit_user_email: github-actions[bot]@users.noreply.github.com
           commit_author: github-actions[bot] <github-actions[bot]@users.noreply.github.com>
-      - name: Fail if any package updates failed
+      - name: Report failed package updates
         if: steps.update.outcome == 'failure'
-        run: exit 1
+        run: echo "::warning::One or more packages failed to update; see the job summary and Update packages log for the list of failed packages."

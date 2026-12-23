@@ -336,10 +336,11 @@ def main() -> None:
             changed = dirty_files() - before
             if changed and args.build:
                 _ = subprocess.run(nix_build_cmd(name, target.get("extraBuildAttrs")), check=True)
-        except subprocess.CalledProcessError as e:
-            print(f"Warning: Failed to update {name} (exit code {e.returncode})", file=sys.stderr)
+        except (subprocess.CalledProcessError, OSError) as e:
+            detail = f"exit code {e.returncode}" if isinstance(e, subprocess.CalledProcessError) else str(e)
+            print(f"Warning: Failed to update {name} ({detail})", file=sys.stderr)
             if os.environ.get("GITHUB_ACTIONS") == "true":
-                print(f"::warning::Failed to update {name} (exit code {e.returncode})", flush=True)
+                print(f"::warning::Failed to update {name} ({detail})", flush=True)
             failed.append(name)
             # nix-update writes version/hash changes before it builds, so a
             # failed update can leave a half-bumped file behind. The workflow
@@ -353,7 +354,10 @@ def main() -> None:
     write_step_summary(updated, failed)
 
     if failed:
-        print(f"\nFailed to update: {', '.join(failed)}", file=sys.stderr)
+        summary_msg = f"Failed to update ({len(failed)}): {', '.join(failed)}"
+        print(f"\n{summary_msg}", file=sys.stderr)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::warning::{summary_msg}", flush=True)
         sys.exit(1)
 
 

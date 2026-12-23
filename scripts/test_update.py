@@ -296,6 +296,45 @@ def test_open_prs_allowed_with_override():
         mock_pr.assert_called_once()
 
 
+def test_failed_update_continues_and_reports_at_end(tmp_path, capsys):
+    summary = tmp_path / "summary.md"
+    input_data = [
+        {"name": "pkg-fail", "hasUpdateScript": True},
+        {"name": "pkg-ok", "hasUpdateScript": True},
+    ]
+    status_seq = [
+        "",
+        " M pkgs/pkg-fail/default.nix\n",
+        "",
+        " M pkgs/pkg-ok/default.nix\n",
+    ]
+    old_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    os.environ["GITHUB_STEP_SUMMARY"] = str(summary)
+    try:
+        with patch("subprocess.run") as mock_run:
+            mock_run.side_effect = create_mock_run(
+                input_data,
+                fail_on_cmds={"pkg-fail"},
+                status_seq=status_seq,
+            )
+            with pytest.raises(SystemExit) as exc:
+                run_main_with_env(["update.py"], "true")
+            assert exc.value.code == 1
+            mock_run.assert_any_call(["nix-update", "pkg-ok", "--use-update-script"], check=True)
+    finally:
+        if old_summary is None:
+            os.environ.pop("GITHUB_STEP_SUMMARY", None)
+        else:
+            os.environ["GITHUB_STEP_SUMMARY"] = old_summary
+
+    captured = capsys.readouterr()
+    assert "Failed to update (1): pkg-fail" in captured.err
+    assert "::warning::Failed to update (1): pkg-fail" in captured.out
+    text = summary.read_text(encoding="utf-8")
+    assert "`pkg-ok`" in text
+    assert "`pkg-fail`" in text
+
+
 def test_prs_allowed_helper():
     """prs_allowed: CI or explicit override, and only with --open-prs."""
 

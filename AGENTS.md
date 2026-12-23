@@ -9,7 +9,7 @@ NUR-style nix package repository (not an official NUR repo). Packages in `pkgs/`
 - `pkgs/mpvScripts/` — nested attrset of mpv scripts (see below)
 - `pkgs/hyprism/` — split: `unwrapped.nix` (binary) + `default.nix` (FHS wrapper); keep in sync
 - `overlay.nix` — merges package set into nixpkgs; auto-merges attrsets (e.g. `mpvScripts`)
-- `modules/`, `overlays/` — placeholders (just `default.nix` stubs)
+- `modules/` — NixOS modules (currently `rerdp.nix`, exported via `flake.nix` `nixosModules`); `overlays/` — placeholder stub
 - `ci.nix` — what CI builds/caches; filters by `meta.broken`, `meta.license.free`, `preferLocalBuild`
 - `flake.nix` — exposes `packages`, `legacyPackages`, `formatter`, `checks`, `overlays.default`
 - `scripts/update.py` + `scripts/get-update-targets.nix` — CI auto-update logic
@@ -93,7 +93,7 @@ passthru = {
 ## CI
 
 - `.github/workflows/build.yml` — `tests` job builds on `nixpkgs-unstable` + `nixos-unstable`, pushes to Cachix (`aniviaflome-nix-repository`), triggers NUR update for repo `aniviaflome` (running `nix-build-uncached ci.nix -A cacheOutputs`). A separate `checks` job (no Cachix upload) runs `nix flake check --no-build`, formatting check, `pytest scripts/test_update.py`, and builds `ci.nix -A mpvScriptOutputs`.
-- `.github/workflows/update.yml` — daily `scripts/update.py --build --open-prs`, auto-commits successful direct updates with "pkgs: auto-update", writes a GitHub Step Summary, and fails the job if any package failed to update. The `--open-prs` flag proposes review-gated packages (`passthru.updatePr`) via GitHub PR instead of committing directly; no packages are currently review-gated, so it is a no-op. All targets with `passthru.updateScript` run uniformly in file mode (`default.nix` + `maintainers/scripts/update.nix`, with `NIXPKGS_ALLOW_UNFREE=1` set), avoiding Nix `lazy-trees` `--flake` store-path issues and verifying against `channel:nixos-unstable`. For local runs without `--build`, updates are fast but unverified.
+- `.github/workflows/update.yml` — daily `scripts/update.py --build --open-prs`, auto-commits successful direct updates with "pkgs: auto-update", writes a GitHub Step Summary, and continues/emits warning annotations without failing the workflow job if one or more packages failed to update. The `--open-prs` flag proposes review-gated packages (`passthru.updatePr`) via GitHub PR instead of committing directly; no packages are currently review-gated, so it is a no-op. All targets with `passthru.updateScript` run uniformly in file mode (`default.nix` + `maintainers/scripts/update.nix`, with `NIXPKGS_ALLOW_UNFREE=1` set), avoiding Nix `lazy-trees` `--flake` store-path issues and verifying against `channel:nixos-unstable`. For local runs without `--build`, updates are fast but unverified.
 
 ## Dev shell
 
