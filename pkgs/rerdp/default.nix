@@ -38,11 +38,11 @@
   withPatchedTigervnc ? false,
 }:
 let
-  version = "1.2.0";
+  version = "1.3.0";
 
   src = fetchurl {
-    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.2/ReRDP-Release-1.2.0.tar.gz";
-    hash = "sha256-i408Nzd16D4iqmTmMH5EwFQPRWO8ezMJ4UhkDjc9KxM=";
+    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.3/ReRDP-Release-1.3.0.tar.xz";
+    hash = "sha256-Z4Hu9bfWUA8ZEa9yOLcCGJlngIX1QmeKtbc2QbTJJv8=";
   };
 
   pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ]);
@@ -124,7 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
   dontWrapGApps = true;
 
   postPatch = ''
-    rm -rf src/rerdp/data/camera/{arch,debian,debian-13,fedora-45,ubuntu}
+    rm -rf src/rerdp/__pycache__ src/rerdp/data/camera/{arch,debian,debian-13,fedora-45,ubuntu}
 
     substituteInPlace data/org.rerdp.ReRdp.desktop \
       --replace-fail "Exec=/usr/bin/rerdp" "Exec=rerdp"
@@ -169,13 +169,14 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/rerdp/cordial_compat.py \
       --replace-fail 'SPAWN = "/usr/bin/flatpak-spawn"' 'SPAWN = shutil.which("flatpak-spawn") or "flatpak-spawn"' \
       --replace-fail 'CLI = "/usr/bin/rerdp" if os.path.exists("/usr/bin/rerdp") else sys.executable' 'CLI = "${placeholder "out"}/bin/rerdp"' \
+      --replace-fail 'def installed_revo_ids(flatpak="/usr/bin/flatpak"):' $'def installed_revo_ids(flatpak=None):\n    flatpak = flatpak or shutil.which("flatpak") or "flatpak"' \
       --replace-fail 'def installed_revo_id(flatpak="/usr/bin/flatpak"):' $'def installed_revo_id(flatpak=None):\n    flatpak = flatpak or shutil.which("flatpak") or "flatpak"' \
       --replace-fail 'find_library("X11") or "libX11.so.6"' '"${libx11}/lib/libX11.so.6"' \
       --replace-fail 'find_library("XRes") or "libXRes.so.1"' '"${libxres}/lib/libXRes.so.1"' \
       --replace-fail 'if not find_library("XRes"):' 'if not os.path.exists("${libxres}/lib/libXRes.so.1"):' \
       --replace-fail '"/usr/bin/flatpak"' '(shutil.which("flatpak") or "flatpak")' \
       --replace-fail 'exec /usr/bin/flatpak' 'exec /run/current-system/sw/bin/flatpak' \
-      --replace-fail '(old or "/usr/bin:/bin")' '(old or "/run/current-system/sw/bin")' \
+      --replace-fail '(old or "/usr/bin:/bin")' '(old or "/run/wrappers/bin:/run/current-system/sw/bin")' \
       --replace-fail 'exec /usr/bin/rerdp' 'exec ${placeholder "out"}/bin/rerdp' \
       --replace-fail 'exec /usr/bin/xdg-open' 'exec ${xdg-utils}/bin/xdg-open'
 
@@ -183,7 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'find_library("X11") or "libX11.so.6"' '"${libx11}/lib/libX11.so.6"'
 
     substituteInPlace src/rerdp/data/session-launcher.sh \
-      --replace-fail 'set -u' $'set -u\nexport PATH="${launcherPath}:$PATH:/run/current-system/sw/bin"\nexport XDG_DATA_DIRS="''${XDG_DATA_DIRS:-/run/current-system/sw/share:/nix/var/nix/profiles/default/share}"\nexport XDG_CONFIG_DIRS="''${XDG_CONFIG_DIRS:-/etc/xdg:/run/current-system/sw/etc/xdg}"' \
+      --replace-fail 'set -u' $'set -u\nexport PATH="/run/wrappers/bin:${launcherPath}:$PATH:/run/current-system/sw/bin"\nexport XDG_DATA_DIRS="''${XDG_DATA_DIRS:-/run/current-system/sw/share:/nix/var/nix/profiles/default/share}"\nexport XDG_CONFIG_DIRS="''${XDG_CONFIG_DIRS:-/etc/xdg:/run/current-system/sw/etc/xdg}"' \
       --replace-fail '/usr/bin/true' '${coreutils}/bin/true' \
       --replace-fail '/usr/bin/rerdp' '${placeholder "out"}/bin/rerdp'
   '';
@@ -215,7 +216,7 @@ stdenv.mkDerivation (finalAttrs: {
     #!${pythonEnv}/bin/python3 -I
     import os
     import sys
-    os.environ["PATH"] = "${helperPath}:/run/current-system/sw/bin:" + os.environ.get("PATH", "")
+    os.environ["PATH"] = "/run/wrappers/bin:${helperPath}:/run/current-system/sw/bin:" + os.environ.get("PATH", "")
     sys.path.insert(0, "$out/lib/rerdp")
     from rerdp.helper import main
     sys.exit(main(role="$role"))
