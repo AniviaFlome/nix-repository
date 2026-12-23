@@ -13,7 +13,6 @@ My nix packages repository.
 | [alass](https://github.com/kaegi/alass)                                    | Automatic Language-Agnostic Subtitle Synchronization                                                  |
 | [amplitude-soundboard](https://github.com/dan0v/AmplitudeSoundboard)       | A sleek, cross-platform soundboard                                                                    |
 | [anitr-cli](https://github.com/axrona/anitr-cli)                           | Terminalde Türkçe altyazılı anime arama ve izleme aracı                                               |
-| [appium-mcp](https://github.com/appium/appium-mcp)                         | Intelligent MCP server providing AI assistants with tools for Appium mobile automation                |
 | [bloomeetunes](https://github.com/HemantKArya/BloomeeTunes)                | Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources.       |
 | [browse](https://github.com/anomalyco/browse)                               | Let your AI agents use your real browser: an MCP server and a Chromium extension                      |
 | [cake-wallet](https://github.com/cake-tech/cake_wallet)                    | A non-custodial multi-currency wallet                                                                 |
