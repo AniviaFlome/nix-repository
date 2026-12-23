@@ -139,7 +139,8 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace src/rerdp/client.py \
       --replace-fail 'LIBEXEC = "/usr/libexec/rerdp"' 'LIBEXEC = "${placeholder "out"}/libexec/rerdp"' \
       --replace-fail '"/usr/bin/rerdp cordial --no-ui"' '"${placeholder "out"}/bin/rerdp cordial --no-ui"' \
-      --replace-fail '"/usr/bin/rerdp revo"' '"${placeholder "out"}/bin/rerdp revo"'
+      --replace-fail '"/usr/bin/rerdp revo"' '"${placeholder "out"}/bin/rerdp revo"' \
+      --replace-fail $'    if os.path.exists(prod) and shutil.which("pkexec") and os.geteuid() != 0:\n        return ["pkexec", prod]' $'    pkexec = "/run/wrappers/bin/pkexec" if os.path.exists("/run/wrappers/bin/pkexec") else shutil.which("pkexec")\n    if os.path.exists(prod) and pkexec and os.geteuid() != 0:\n        return [pkexec, prod]'
 
     substituteInPlace src/rerdp/helper.py \
       --replace-fail '"/usr/bin/bash"' '"${bash}/bin/bash"' \
@@ -235,7 +236,7 @@ stdenv.mkDerivation (finalAttrs: {
   preFixup = ''
     wrapProgram "$out/bin/rerdp" \
       "''${gappsWrapperArgs[@]}" \
-      --prefix PATH : "${clientPath}"
+      --prefix PATH : "/run/wrappers/bin:${clientPath}"
   '';
 
   passthru = {
