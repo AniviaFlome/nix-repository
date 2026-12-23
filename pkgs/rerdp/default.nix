@@ -33,6 +33,7 @@
   writeShellScript,
   curl,
   jq,
+  gnugrep,
   gnused,
   withPatchedTigervnc ? false,
 }:
@@ -96,6 +97,8 @@ let
     util-linux
     dbus
     coreutils
+    gnugrep
+    systemd
     pythonEnv
   ];
 in
@@ -140,7 +143,12 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace src/rerdp/helper.py \
       --replace-fail '"/usr/bin/bash"' '"${bash}/bin/bash"' \
-      --replace-fail '"/usr/bin/rerdp"' '"${placeholder "out"}/bin/rerdp"'
+      --replace-fail '"/usr/bin/rerdp"' '"${placeholder "out"}/bin/rerdp"' \
+      --replace-fail 'run(["useradd", "-m", "-s", "/bin/bash", "-c", MARKER, "--", user])' 'run(["useradd", "-m", "-U", "-s", "/run/current-system/sw/bin/bash", "-c", MARKER, "--", user])' \
+      --replace-fail 'f"--gid={user}"' 'f"--gid={gid}"' \
+      --replace-fail $'            run(["userdel", "-r", user], check=False)\n            loginhide.unhide(user)' $'            run(["userdel", "-r", user], check=False)\n            if _group_exists(user):\n                run(["groupdel", user], check=False)\n            loginhide.unhide(user)' \
+      --replace-fail $'        run(["userdel", "-r", user], check=False)\n        if _user_exists(user):' $'        run(["userdel", "-r", user], check=False)\n        if _group_exists(user):\n            run(["groupdel", user], check=False)\n        if _user_exists(user):' \
+      --replace-fail $'def user_process_names(uid):\n    names = set()\n    for pid in live_pids(uid):\n        try:\n            with open(f"/proc/{pid}/comm") as f:\n                names.add(f.read().strip())\n        except OSError:\n            continue\n    return sorted(name for name in names if name)' $'def user_process_names(uid):\n    names = set()\n    for pid in live_pids(uid):\n        try:\n            with open(f"/proc/{pid}/comm") as f:\n                comm = f.read().strip()\n        except OSError:\n            continue\n        if not comm:\n            continue\n        names.add(comm)\n        if comm.startswith("."):\n            try:\n                with open(f"/proc/{pid}/cmdline", "rb") as cf:\n                    arg0 = cf.read().split(b"\\0", 1)[0].decode("utf-8", "replace")\n                base = os.path.basename(arg0)\n                if base.startswith(".") and base.endswith("-wrapped"):\n                    names.add(base[1:-8])\n                elif base:\n                    names.add(base)\n            except OSError:\n                pass\n    return sorted(names)'
 
     substituteInPlace src/rerdp/installer.py \
       --replace-fail 'PY = "/usr/bin/python3" if os.path.exists("/usr/bin/python3") else sys.executable' 'PY = "${pythonEnv}/bin/python3"'
@@ -166,7 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'find_library("XRes") or "libXRes.so.1"' '"${libxres}/lib/libXRes.so.1"' \
       --replace-fail 'if not find_library("XRes"):' 'if not os.path.exists("${libxres}/lib/libXRes.so.1"):' \
       --replace-fail '"/usr/bin/flatpak"' '(shutil.which("flatpak") or "flatpak")' \
-      --replace-fail 'exec /usr/bin/flatpak' 'exec flatpak' \
+      --replace-fail 'exec /usr/bin/flatpak' 'exec /run/current-system/sw/bin/flatpak' \
+      --replace-fail '(old or "/usr/bin:/bin")' '(old or "/run/current-system/sw/bin")' \
       --replace-fail 'exec /usr/bin/rerdp' 'exec ${placeholder "out"}/bin/rerdp' \
       --replace-fail 'exec /usr/bin/xdg-open' 'exec ${xdg-utils}/bin/xdg-open'
 
@@ -174,7 +183,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'find_library("X11") or "libX11.so.6"' '"${libx11}/lib/libX11.so.6"'
 
     substituteInPlace src/rerdp/data/session-launcher.sh \
-      --replace-fail 'set -u' $'set -u\nexport PATH="${launcherPath}:$PATH:/run/current-system/sw/bin"' \
+      --replace-fail 'set -u' $'set -u\nexport PATH="${launcherPath}:$PATH:/run/current-system/sw/bin"\nexport XDG_DATA_DIRS="''${XDG_DATA_DIRS:-/run/current-system/sw/share:/nix/var/nix/profiles/default/share}"\nexport XDG_CONFIG_DIRS="''${XDG_CONFIG_DIRS:-/etc/xdg:/run/current-system/sw/etc/xdg}"' \
       --replace-fail '/usr/bin/true' '${coreutils}/bin/true' \
       --replace-fail '/usr/bin/rerdp' '${placeholder "out"}/bin/rerdp'
   '';
