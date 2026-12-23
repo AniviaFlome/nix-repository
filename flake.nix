@@ -75,6 +75,7 @@
         topLevel // nested
       );
 
+      nixosModules = import ./modules;
       overlays.default = import ./overlay.nix;
     };
 }

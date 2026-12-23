@@ -30,6 +30,7 @@ My nix packages repository.
 | [nuvio](https://github.com/NuvioMedia/NuvioDesktop)                      | Free, open-source media streaming app                                                                 |
 | [osu-beatmap-manager](https://github.com/AniviaFlome/osu-beatmap-manager)  | osu! Beatmap Manager                                                                                  |
 | [reddit-mcp-buddy](https://github.com/karanb192/reddit-mcp-buddy)          | Clean, LLM-optimized Reddit MCP server. Browse posts, search content, analyze users                    |
+| [rerdp](https://github.com/mikikraw/ReRDP)                                 | Run multiple local Linux desktop sessions in separate TigerVNC windows over local Unix sockets        |
 | [soda](https://github.com/bottlesdevs/wine)                                | Prebuilt Soda Wine runner for Bottles (Valve Wine with Proton, TKG and GE patches)                    |
 | [suba](https://github.com/xy3/suba)                                        | Fix out-of-sync subtitles automatically with speech-timing alignment and Whisper                      |
 | [tear](https://github.com/anomalyco/tear)                                 | Deterministic simulation and model-based testing. Verify your code.                                    |
@@ -154,6 +155,22 @@ nix build github:AniviaFlome/nix-repository#soda \
 
 These are prebuilt Ubuntu binaries, so on NixOS they need an FHS-compatible
 runtime (e.g. `programs.nix-ld.enable = true`, or run Bottles via `steam-run`).
+
+### NixOS Modules
+
+Enable `rerdp` via the flake's `nixosModules.default` (or `nixosModules.rerdp`) — requires `nixpkgs.config.allowUnfree = true` because ReRDP uses the PolyForm Noncommercial License 1.0.0:
+
+```nix
+{
+  imports = [ inputs.nix-repository.nixosModules.default ];
+
+  programs.rerdp = {
+    enable = true;
+    desktop = "mate"; # or "xfce"
+    # patchedTigervnc = true; # optional: build TigerVNC with RelativePointer camera fix
+  };
+}
+```
 
 ### Install packages directly (without overlay)
 

@@ -1,5 +1,6 @@
 {
-  # Add your NixOS modules here
-  #
-  # my-module = ./my-module;
+  rerdp = ./rerdp.nix;
+  default = {
+    imports = [ ./rerdp.nix ];
+  };
 }

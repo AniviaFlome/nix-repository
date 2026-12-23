@@ -53,6 +53,7 @@ in
   mobile-mcp = pkgs.callPackage ./pkgs/mobile-mcp { };
   chronicle = pkgs.callPackage ./pkgs/chronicle { };
   reddit-mcp-buddy = pkgs.callPackage ./pkgs/reddit-mcp-buddy { };
+  rerdp = pkgs.callPackage ./pkgs/rerdp { };
   impeccable = pkgs.callPackage ./pkgs/impeccable { };
   caveman-skills = pkgs.callPackage ./pkgs/caveman-skills { };
   matt-pocock-skills = pkgs.callPackage ./pkgs/matt-pocock-skills { };
