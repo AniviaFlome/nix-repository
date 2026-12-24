@@ -65,6 +65,7 @@ in
   browse = pkgs.callPackage ./pkgs/browse { inherit mkMultiArchUpdateScript; };
   tear = pkgs.callPackage ./pkgs/tear { inherit mkMultiArchUpdateScript; };
   nectarlink = pkgs.callPackage ./pkgs/nectarlink { };
+  anx-reader = pkgs.callPackage ./pkgs/anx-reader { };
 
   mpvScripts =
     let
