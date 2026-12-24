@@ -9,16 +9,16 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "reddit-mcp-buddy";
-  version = "1.4.2";
+  version = "1.5.0";
 
   src = fetchFromGitHub {
     owner = "karanb192";
     repo = "reddit-mcp-buddy";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-SAq9BFeNb4hs8zQsmUAwitSBiEybUp9seTpqMzSza2g=";
+    hash = "sha256-yqzJ08+JrPusBnXTb2+qdXKaALxDSC+eoIMKEwDGqvU=";
   };
 
-  npmDepsHash = "sha256-YMz7zdMwL1rggNoaJqAdzcox3c3gnkBmsPQ7jD0eh2E=";
+  npmDepsHash = "sha256-fRpf1Bj1q1IhTKjRwpnab7gb/sticSzHlTxNVBh6FC8=";
 
   nodejs = nodejs_24;
 

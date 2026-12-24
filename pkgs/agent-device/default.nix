@@ -33,11 +33,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "agent-device";
-  version = "0.22.10";
+  version = "0.22.11";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/agent-device/-/agent-device-${finalAttrs.version}.tgz";
-    hash = "sha256-MhyrCxWmrGbwxHPtvThT0I/eIzYY9IsoWOjuZ327bBs=";
+    hash = "sha256-K2T1jSamU/H+0NJQCMMR9GraOBBDo/Is2eryDPyyv4s=";
   };
 
   sourceRoot = "package";

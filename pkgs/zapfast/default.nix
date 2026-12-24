@@ -18,15 +18,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "zapfast";
-  version = "0.22.1";
+  version = "0.22.2";
 
   src =
     let
       arch =
         if stdenv.hostPlatform.isAarch64 then "aarch64-unknown-linux-gnu" else "x86_64-unknown-linux-gnu";
       hashes = {
-        x86_64-unknown-linux-gnu = "sha256-5lWMkT3SftAh8lfLd6JP8+K/YEy0IOYMAkmJJtrjAJw=";
-        aarch64-unknown-linux-gnu = "sha256-X0ME663I4CvOk1TBzuCKlYczkYdlnAN3D8+fb6gQi7w=";
+        x86_64-unknown-linux-gnu = "sha256-GDtcqtv3i7iD7x0EODpDZfuZHc8pdIprN8/9PJj+90A=";
+        aarch64-unknown-linux-gnu = "sha256-4Wy00iY6m7/ptuPTsTluIz2A2BSnC5xls1aARNvtQ0c=";
       };
     in
     fetchurl {

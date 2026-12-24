@@ -9,7 +9,7 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "browse";
-  version = "0.5.1";
+  version = "0.5.2";
 
   # Upstream ships the Rust binary as per-platform npm packages
   # (@opencode/browse-<target> holding bin/browse); the main
@@ -25,9 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
         else
           "linux-x64";
       hashes = {
-        linux-x64 = "sha256-12ZDtZ0HF0k5QXFV1FCw88dOFAxv3X3I8RcuM+uL/ag=";
-        linux-arm64 = "sha256-iLtQxz2A/jgLJzDTqkKxcH6Mf4Xien0WXF/eLPmPXqM=";
-        darwin-arm64 = "sha256-UQ4dfUgkSbgG0X+0NAzgLbHIlk/Bvbncpw9XWYCWNF4=";
+        linux-x64 = "sha256-C0TgVtQRQ5X6zqNBZonFlooky9jN9ruzTt/4a9wT2kI=";
+        linux-arm64 = "sha256-YgmNxvMUcB20rRZwaXJwRj4kzHZC6Hw09mvicnxkF2Q=";
+        darwin-arm64 = "sha256-BJLaHck8D6UL+nFATExyQwz4C8eMn17iSHk4FJq+tQA=";
       };
     in
     fetchurl {

@@ -15,15 +15,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "computer-use-linux";
-  version = "0.7.73";
+  version = "0.7.75";
 
   src =
     let
       arch =
         if stdenv.hostPlatform.isAarch64 then "aarch64-unknown-linux-gnu" else "x86_64-unknown-linux-gnu";
       hashes = {
-        x86_64-unknown-linux-gnu = "sha256-zXWGsKzeSMwZX1fZdZJ78A6ReQdYo4WRKEcQlm5nQcw=";
-        aarch64-unknown-linux-gnu = "sha256-2q6OayI5wZZmUUeNQjq6dAVQ6mOW6B/++aYraRl5FY4=";
+        x86_64-unknown-linux-gnu = "sha256-lD2Pcf6BIL+ZHy5+f2vRws8gIxVXO9rqMQs7BhbBFv4=";
+        aarch64-unknown-linux-gnu = "sha256-fdF+kiQzVsQzjOx1NfGCKQIPEPtJZ0HgiHRLMFBgB60=";
       };
     in
     fetchurl {
@@ -37,8 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
       arch =
         if stdenv.hostPlatform.isAarch64 then "aarch64-unknown-linux-gnu" else "x86_64-unknown-linux-gnu";
       hashes = {
-        x86_64-unknown-linux-gnu = "sha256-PPPdXAEUgpYrfNUxG8ZGPzSFhhOuIvNEoGOtd13R4bo=";
-        aarch64-unknown-linux-gnu = "sha256-j7fzBtqnbjlVewPt/OW5fPOzi0xf6OSp08lUpe2mh4M=";
+        x86_64-unknown-linux-gnu = "sha256-tGNT0jl/HPhrfAA8+/KoaX7EvOLTDfgdv596z+/3VTY=";
+        aarch64-unknown-linux-gnu = "sha256-5QE7utQjWzV71yh4rs60duLaG3CSb4wGPcTs805sJyI=";
       };
     in
     fetchurl {
@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "agent-sh";
     repo = "computer-use-linux";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-xQ5v+z4b42SkGSmXI2DRro8lgRMmCgaTjT1M6/HqATA=";
+    hash = "sha256-WcVp6Xaa++H+N4IAYnlx/jENoOyPwCgdk6zA98beqv0=";
   };
 
   nativeBuildInputs = [

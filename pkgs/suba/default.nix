@@ -9,14 +9,14 @@
 
 python3Packages.buildPythonApplication (finalAttrs: {
   pname = "suba";
-  version = "0.8.3";
+  version = "0.8.4";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "xy3";
     repo = "suba";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-c0T2jYajlHSY3D7RzyyAZ/baqMLZe01SF228zqsXHkM=";
+    hash = "sha256-dJBlgEKzTXZNHrff24cpffefDLltRLH+X/wNhy/RiGo=";
   };
 
   postPatch = ''
