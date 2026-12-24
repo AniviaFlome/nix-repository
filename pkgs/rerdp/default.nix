@@ -6,6 +6,7 @@
   makeWrapper,
   wrapGAppsHook4,
   gobject-introspection,
+  glib,
   gtk4,
   libadwaita,
   librsvg,
@@ -38,11 +39,11 @@
   withPatchedTigervnc ? false,
 }:
 let
-  version = "1.3.0";
+  version = "1.3.2";
 
   src = fetchurl {
-    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.3/ReRDP-Release-1.3.0.tar.xz";
-    hash = "sha256-Z4Hu9bfWUA8ZEa9yOLcCGJlngIX1QmeKtbc2QbTJJv8=";
+    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.3.2/ReRDP-Release-1.3.2.tar.xz";
+    hash = "sha256-/STjuBKKYJ/UXPxOQkk8OOo33TVLl406nwmBMH8nEkM=";
   };
 
   pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ]);
@@ -168,7 +169,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'os.execv(command[0], command)' 'os.execvp(command[0], command)'
 
     substituteInPlace src/rerdp/cordial_compat.py \
-      --replace-fail 'SPAWN = "/usr/bin/flatpak-spawn"' 'SPAWN = shutil.which("flatpak-spawn") or "flatpak-spawn"' \
+      --replace-fail 'SPAWN = flatpak_spawn_path() or SPAWN_CANDIDATES[0]' 'SPAWN = flatpak_spawn_path() or "flatpak-spawn"' \
       --replace-fail 'CLI = "/usr/bin/rerdp" if os.path.exists("/usr/bin/rerdp") else sys.executable' 'CLI = "${placeholder "out"}/bin/rerdp"' \
       --replace-fail 'def installed_revo_ids(flatpak="/usr/bin/flatpak"):' $'def installed_revo_ids(flatpak=None):\n    flatpak = flatpak or shutil.which("flatpak") or "flatpak"' \
       --replace-fail 'def installed_revo_id(flatpak="/usr/bin/flatpak"):' $'def installed_revo_id(flatpak=None):\n    flatpak = flatpak or shutil.which("flatpak") or "flatpak"' \
@@ -185,7 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail 'find_library("X11") or "libX11.so.6"' '"${libx11}/lib/libX11.so.6"'
 
     substituteInPlace src/rerdp/data/session-launcher.sh \
-      --replace-fail 'set -u' $'set -u\nexport PATH="/run/wrappers/bin:${launcherPath}:$PATH:/run/current-system/sw/bin"\nexport XDG_DATA_DIRS="''${XDG_DATA_DIRS:-/run/current-system/sw/share:/nix/var/nix/profiles/default/share}"\nexport XDG_CONFIG_DIRS="''${XDG_CONFIG_DIRS:-/etc/xdg:/run/current-system/sw/etc/xdg}"' \
+      --replace-fail 'set -u' $'set -u\nexport PATH="/run/wrappers/bin:${launcherPath}:$PATH:/run/current-system/sw/bin"\nexport GI_TYPELIB_PATH="${glib.out}/lib/girepository-1.0''${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"\nexport XDG_DATA_DIRS="''${XDG_DATA_DIRS:-/run/current-system/sw/share:/nix/var/nix/profiles/default/share}"\nexport XDG_CONFIG_DIRS="''${XDG_CONFIG_DIRS:-/etc/xdg:/run/current-system/sw/etc/xdg}"' \
       --replace-fail '/usr/bin/true' '${coreutils}/bin/true' \
       --replace-fail '/usr/bin/rerdp' '${placeholder "out"}/bin/rerdp'
   '';
