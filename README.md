@@ -14,6 +14,7 @@ My nix packages repository.
 | [amplitude-soundboard](https://github.com/dan0v/AmplitudeSoundboard)       | A sleek, cross-platform soundboard                                                                    |
 | [anitr-cli](https://github.com/axrona/anitr-cli)                           | Terminalde Türkçe altyazılı anime arama ve izleme aracı                                               |
 | [anx-reader](https://github.com/Anxcye/anx-reader)                         | Featuring powerful AI capabilities and supporting various e-book formats, it makes reading smarter and more focused |
+| [artemis](https://github.com/google/artemis)                               | Autonomous AI assistant and MCP server for Android automation                                         |
 | [bloomeetunes](https://github.com/HemantKArya/BloomeeTunes)                | Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources.       |
 | [browse](https://github.com/anomalyco/browse)                               | Let your AI agents use your real browser: an MCP server and a Chromium extension                      |
 | [cake-wallet](https://github.com/cake-tech/cake_wallet)                    | A non-custodial multi-currency wallet                                                                 |

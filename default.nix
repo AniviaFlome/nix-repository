@@ -66,6 +66,7 @@ in
   tear = pkgs.callPackage ./pkgs/tear { inherit mkMultiArchUpdateScript; };
   nectarlink = pkgs.callPackage ./pkgs/nectarlink { };
   anx-reader = pkgs.callPackage ./pkgs/anx-reader { };
+  artemis = pkgs.callPackage ./pkgs/artemis { };
 
   mpvScripts =
     let
