@@ -27,14 +27,14 @@
 
 let
   pname = "bloomeetunes";
-  version = "3.1.2+208";
+  version = "3.2.0+210";
 in
 stdenv.mkDerivation {
   inherit pname version;
 
   src = fetchzip {
     url = "https://github.com/HemantKArya/BloomeeTunes/releases/download/v${version}/bloomee_tunes_linux_x64_v${version}.tar.gz";
-    hash = "sha256-rKJM6xHmsJSTsBrENsvKLktxYwOBa/9o0wtGbZtODNs=";
+    hash = "sha256-DKL6DqQHv+dr/ADdE1UZLtf7PV5wjUfldaTXJ2VviTU=";
     stripRoot = false;
   };
 
