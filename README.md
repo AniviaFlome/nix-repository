@@ -16,6 +16,7 @@ My nix packages repository.
 | [anx-reader](https://github.com/Anxcye/anx-reader)                         | Featuring powerful AI capabilities and supporting various e-book formats, it makes reading smarter and more focused |
 | [artemis](https://github.com/google/artemis)                               | Autonomous AI assistant and MCP server for Android automation                                         |
 | [bloomeetunes](https://github.com/HemantKArya/BloomeeTunes)                | Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources.       |
+| [bloodshot](https://github.com/anomalyco/bloodshot)                        | A code-first film studio written in Blood                                                             |
 | [browse](https://github.com/anomalyco/browse)                               | Let your AI agents use your real browser: an MCP server and a Chromium extension                      |
 | [cake-wallet](https://github.com/cake-tech/cake_wallet)                    | A non-custodial multi-currency wallet                                                                 |
 | [chronicle](https://github.com/AniviaFlome/chronicle)                      | Cross-platform student planner with class schedules, absences, tasks and exams                        |

@@ -67,6 +67,7 @@ in
   nectarlink = pkgs.callPackage ./pkgs/nectarlink { };
   anx-reader = pkgs.callPackage ./pkgs/anx-reader { };
   artemis = pkgs.callPackage ./pkgs/artemis { };
+  bloodshot = pkgs.callPackage ./pkgs/bloodshot { inherit mkMultiArchUpdateScript; };
 
   mpvScripts =
     let
