@@ -27,13 +27,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "waytator";
-  version = "1.7.0";
+  version = "1.8.0";
 
   src = fetchFromGitHub {
     owner = "faetalize";
     repo = "waytator";
     rev = "refs/tags/v${finalAttrs.version}";
-    hash = "sha256-6dgh9gudoEgNBblAIwY98h2KkMzjCkadMYqbU2xEZiE=";
+    hash = "sha256-uXvag328FxI7aL04ToDJ6JivF8gEeNCmfK49TPD2Omk=";
   };
 
   nativeBuildInputs = [
