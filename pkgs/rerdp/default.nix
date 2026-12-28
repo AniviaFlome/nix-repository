@@ -16,6 +16,7 @@
   tigervnc,
   xdpyinfo,
   xauth,
+  xset,
   util-linux,
   acl,
   dbus,
@@ -39,11 +40,11 @@
   withPatchedTigervnc ? false,
 }:
 let
-  version = "1.3.2";
+  version = "1.3.6";
 
   src = fetchurl {
-    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.3.2/ReRDP-Release-1.3.2.tar.xz";
-    hash = "sha256-/STjuBKKYJ/UXPxOQkk8OOo33TVLl406nwmBMH8nEkM=";
+    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.3.6/ReRDP-Release-1.3.6.tar.gz";
+    hash = "sha256-PfWy3WuKc8fnsGURK2Uxrp2IM2JuzBfC97gSgw+O/20=";
   };
 
   pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ]);
@@ -95,6 +96,7 @@ let
     vncPkg
     xdpyinfo
     xauth
+    xset
     util-linux
     dbus
     coreutils
@@ -137,32 +139,29 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace data/org.rerdp.profiles.policy \
       --replace-fail "/usr/libexec/rerdp/rerdp-profiles" "${placeholder "out"}/libexec/rerdp/rerdp-profiles"
 
+    substituteInPlace src/rerdp/paths.py \
+      --replace-fail '"/usr/lib/rerdp"' '"${placeholder "out"}/lib/rerdp"' \
+      --replace-fail '"/usr/libexec/rerdp"' '"${placeholder "out"}/libexec/rerdp"' \
+      --replace-fail '"/usr/bin/rerdp"' '"${placeholder "out"}/bin/rerdp"' \
+      --replace-fail '"/usr/share/polkit-1/actions/org.rerdp.policy"' '"${placeholder "out"}/share/polkit-1/actions/org.rerdp.policy"' \
+      --replace-fail '"/usr/share/polkit-1/actions/org.rerdp.profiles.policy"' '"${placeholder "out"}/share/polkit-1/actions/org.rerdp.profiles.policy"'
+
     substituteInPlace src/rerdp/client.py \
-      --replace-fail 'LIBEXEC = "/usr/libexec/rerdp"' 'LIBEXEC = "${placeholder "out"}/libexec/rerdp"' \
-      --replace-fail '"/usr/bin/rerdp cordial --no-ui"' '"${placeholder "out"}/bin/rerdp cordial --no-ui"' \
-      --replace-fail '"/usr/bin/rerdp revo"' '"${placeholder "out"}/bin/rerdp revo"' \
       --replace-fail $'    if os.path.exists(prod) and shutil.which("pkexec") and os.geteuid() != 0:\n        return ["pkexec", prod]' $'    pkexec = "/run/wrappers/bin/pkexec" if os.path.exists("/run/wrappers/bin/pkexec") else shutil.which("pkexec")\n    if os.path.exists(prod) and pkexec and os.geteuid() != 0:\n        return [pkexec, prod]'
 
     substituteInPlace src/rerdp/helper.py \
       --replace-fail '"/usr/bin/bash"' '"${bash}/bin/bash"' \
-      --replace-fail '"/usr/bin/rerdp"' '"${placeholder "out"}/bin/rerdp"' \
       --replace-fail 'run(["useradd", "-m", "-s", "/bin/bash", "-c", MARKER, "--", user])' 'run(["useradd", "-m", "-U", "-s", "/run/current-system/sw/bin/bash", "-c", MARKER, "--", user])' \
       --replace-fail 'f"--gid={user}"' 'f"--gid={gid}"' \
       --replace-fail $'            run(["userdel", "-r", user], check=False)\n            loginhide.unhide(user)' $'            run(["userdel", "-r", user], check=False)\n            if _group_exists(user):\n                run(["groupdel", user], check=False)\n            loginhide.unhide(user)' \
       --replace-fail $'        run(["userdel", "-r", user], check=False)\n        if _user_exists(user):' $'        run(["userdel", "-r", user], check=False)\n        if _group_exists(user):\n            run(["groupdel", user], check=False)\n        if _user_exists(user):' \
-      --replace-fail $'def user_process_names(uid):\n    names = set()\n    for pid in live_pids(uid):\n        try:\n            with open(f"/proc/{pid}/comm") as f:\n                names.add(f.read().strip())\n        except OSError:\n            continue\n    return sorted(name for name in names if name)' $'def user_process_names(uid):\n    names = set()\n    for pid in live_pids(uid):\n        try:\n            with open(f"/proc/{pid}/comm") as f:\n                comm = f.read().strip()\n        except OSError:\n            continue\n        if not comm:\n            continue\n        names.add(comm)\n        if comm.startswith("."):\n            try:\n                with open(f"/proc/{pid}/cmdline", "rb") as cf:\n                    arg0 = cf.read().split(b"\\0", 1)[0].decode("utf-8", "replace")\n                base = os.path.basename(arg0)\n                if base.startswith(".") and base.endswith("-wrapped"):\n                    names.add(base[1:-8])\n                elif base:\n                    names.add(base)\n            except OSError:\n                pass\n    return sorted(names)'
+      --replace-fail $'            base = os.path.basename(argv0)\n            if base:\n                names.add(base)' $'            base = os.path.basename(argv0)\n            if base:\n                names.add(base)\n                if base.startswith(".") and base.endswith("-wrapped"):\n                    names.add(base[1:-8])'
 
     substituteInPlace src/rerdp/installer.py \
       --replace-fail 'PY = "/usr/bin/python3" if os.path.exists("/usr/bin/python3") else sys.executable' 'PY = "${pythonEnv}/bin/python3"'
 
-    substituteInPlace src/rerdp/gui.py \
-      --replace-fail '"/usr/bin/rerdp"' '"${placeholder "out"}/bin/rerdp"'
-
-    substituteInPlace src/rerdp/cordial_gui.py \
-      --replace-fail '"/usr/bin/rerdp"' '"${placeholder "out"}/bin/rerdp"'
-
-    substituteInPlace src/rerdp/cordial_profiles.py src/rerdp/data/cordial-shortcut.py \
-      --replace-fail "Exec=/usr/bin/rerdp" "Exec=${placeholder "out"}/bin/rerdp"
+    substituteInPlace src/rerdp/data/cordial-shortcut.py \
+      --replace-fail 'os.environ.get("RERDP_BIN") or "/usr/bin/rerdp"' 'os.environ.get("RERDP_BIN") or "${placeholder "out"}/bin/rerdp"'
 
     substituteInPlace src/rerdp/__main__.py \
       --replace-fail 'command = ["/usr/bin/flatpak", "run", "org.vinegarhq.Sober"]' 'command = ["flatpak", "run", "org.vinegarhq.Sober"]' \
@@ -170,7 +169,6 @@ stdenv.mkDerivation (finalAttrs: {
 
     substituteInPlace src/rerdp/cordial_compat.py \
       --replace-fail 'SPAWN = flatpak_spawn_path() or SPAWN_CANDIDATES[0]' 'SPAWN = flatpak_spawn_path() or "flatpak-spawn"' \
-      --replace-fail 'CLI = "/usr/bin/rerdp" if os.path.exists("/usr/bin/rerdp") else sys.executable' 'CLI = "${placeholder "out"}/bin/rerdp"' \
       --replace-fail 'def installed_revo_ids(flatpak="/usr/bin/flatpak"):' $'def installed_revo_ids(flatpak=None):\n    flatpak = flatpak or shutil.which("flatpak") or "flatpak"' \
       --replace-fail 'def installed_revo_id(flatpak="/usr/bin/flatpak"):' $'def installed_revo_id(flatpak=None):\n    flatpak = flatpak or shutil.which("flatpak") or "flatpak"' \
       --replace-fail 'find_library("X11") or "libX11.so.6"' '"${libx11}/lib/libX11.so.6"' \
@@ -179,7 +177,6 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"/usr/bin/flatpak"' '(shutil.which("flatpak") or "flatpak")' \
       --replace-fail 'exec /usr/bin/flatpak' 'exec /run/current-system/sw/bin/flatpak' \
       --replace-fail '(old or "/usr/bin:/bin")' '(old or "/run/wrappers/bin:/run/current-system/sw/bin")' \
-      --replace-fail 'exec /usr/bin/rerdp' 'exec ${placeholder "out"}/bin/rerdp' \
       --replace-fail 'exec /usr/bin/xdg-open' 'exec ${xdg-utils}/bin/xdg-open'
 
     substituteInPlace src/rerdp/data/sober-window.py \
@@ -197,6 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
         mkdir -p $out/lib/rerdp $out/bin $out/libexec/rerdp
         cp -r src/rerdp $out/lib/rerdp/rerdp
         cp VERSION $out/lib/rerdp/VERSION
+        touch $out/lib/rerdp/package-managed
 
         ${lib.optionalString withPatchedTigervnc ''
           mkdir -p $out/lib/rerdp/rerdp/data/camera/nixos

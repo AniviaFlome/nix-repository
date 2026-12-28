@@ -28,6 +28,8 @@ in
       type = lib.types.enum [
         "mate"
         "xfce"
+        "cinnamon"
+        "lxqt"
       ];
       default = "mate";
       description = "Desktop environment to make available for ReRDP sessions.";
@@ -74,6 +76,8 @@ in
 
     services.xserver.desktopManager.mate.enable = lib.mkIf (cfg.desktop == "mate") true;
     services.xserver.desktopManager.xfce.enable = lib.mkIf (cfg.desktop == "xfce") true;
+    services.desktopManager.cinnamon.enable = lib.mkIf (cfg.desktop == "cinnamon") true;
+    services.xserver.desktopManager.lxqt.enable = lib.mkIf (cfg.desktop == "lxqt") true;
 
     services.accounts-daemon.enable = lib.mkIf cfg.enableAccountsService true;
     services.flatpak.enable = lib.mkIf cfg.enableFlatpak true;
