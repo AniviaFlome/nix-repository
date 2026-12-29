@@ -7,11 +7,11 @@
 
 let
   pname = "anx-reader";
-  version = "1.15.0-beta.11";
+  version = "1.15.0-beta.13";
 
   src = fetchurl {
     url = "https://github.com/Anxcye/anx-reader/releases/download/v${version}/Anx-Reader-linux-${version}-x86_64.AppImage";
-    hash = "sha256-1Uf28GEejppi2owEXlbJ7POz0Sjd6OuqsGxxtZhPjv0=";
+    hash = "sha256-huYYkpv5acaD7ehz40SsECtppRzixF9Df1TuX/sXSP0=";
   };
 
   appimageContents = appimageTools.extract {
