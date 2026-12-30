@@ -12,7 +12,6 @@ My nix packages repository.
 | [agent-workspace-linux](https://github.com/agent-sh/agent-workspace-linux) | Isolated Linux desktop workspaces for AI agents                                                       |
 | [alass](https://github.com/kaegi/alass)                                    | Automatic Language-Agnostic Subtitle Synchronization                                                  |
 | [amplitude-soundboard](https://github.com/dan0v/AmplitudeSoundboard)       | A sleek, cross-platform soundboard                                                                    |
-| [anitr-cli](https://github.com/axrona/anitr-cli)                           | Terminalde Türkçe altyazılı anime arama ve izleme aracı                                               |
 | [anx-reader](https://github.com/Anxcye/anx-reader)                         | Featuring powerful AI capabilities and supporting various e-book formats, it makes reading smarter and more focused |
 | [artemis](https://github.com/google/artemis)                               | Autonomous AI assistant and MCP server for Android automation                                         |
 | [bloomeetunes](https://github.com/HemantKArya/BloomeeTunes)                | Bloomee is a cross-platform music app designed to bring you ad-free tunes from various sources.       |

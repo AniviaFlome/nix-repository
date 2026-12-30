@@ -19,7 +19,6 @@ in
   waytator = pkgs.callPackage ./pkgs/waytator { };
   torrra = pkgs.callPackage ./pkgs/torrra { };
   turkanime-cli = pkgs.callPackage ./pkgs/turkanime-cli { };
-  anitr-cli = pkgs.callPackage ./pkgs/anitr-cli { };
   turkanime-gui = pkgs.callPackage ./pkgs/turkanime-gui { };
   nativecookie = pkgs.callPackage ./pkgs/nativecookie { };
   osu-beatmap-manager = pkgs.callPackage ./pkgs/osu-beatmap-manager { };
