@@ -40,11 +40,11 @@
   withPatchedTigervnc ? false,
 }:
 let
-  version = "1.3.6";
+  version = "1.3.8";
 
   src = fetchurl {
-    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.3.6/ReRDP-Release-1.3.6.tar.gz";
-    hash = "sha256-PfWy3WuKc8fnsGURK2Uxrp2IM2JuzBfC97gSgw+O/20=";
+    url = "https://github.com/mikikraw/ReRDP/releases/download/V1.3.8/ReRDP-Release-1.3.8.tar.gz";
+    hash = "sha256-hKBRXkrcpq978VtWeuG/ZILZnNE8tzpjWCwGx/czsDk=";
   };
 
   pythonEnv = python3.withPackages (ps: [ ps.pygobject3 ]);

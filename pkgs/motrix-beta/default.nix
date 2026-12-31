@@ -8,13 +8,13 @@
 
 let
   pname = "motrix";
-  version = "2.7.2";
+  version = "2.7.3";
 
   # Upstream names x86_64 AppImages `x86_64` but arm64 ones `arm64`.
   arch = if stdenv.hostPlatform.isAarch64 then "arm64" else "x86_64";
   hashes = {
-    x86_64 = "sha256-/2Gdk9mEBDQ4/E9lfijC/k+6D2JXK7uX64mhd6Sj2AI=";
-    arm64 = "sha256-dbubhlFKJnVIc8rcY4L7L2zvLdsZ4QPOm4mdbjoM/ec=";
+    x86_64 = "sha256-VaqwTo/fGdRnIRk0rgKQoFwGGQ4e5xF5W7dEjb9bAuo=";
+    arm64 = "sha256-crQYc0OkzxEBPn/zcQ4Rq1faO/iA7OZCu/k4QR8ZAH0=";
   };
 
   src = fetchurl {
