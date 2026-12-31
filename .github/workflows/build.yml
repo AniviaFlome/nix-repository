@@ -49,7 +49,7 @@ jobs:
       - name: Show nixpkgs version
         run: nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
       - name: Setup cachix (push)
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         if: github.event_name != 'pull_request'
         with:
           name: ${{ env.CACHIX_NAME }}
