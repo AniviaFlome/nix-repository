@@ -144,7 +144,8 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail '"/usr/libexec/rerdp"' '"${placeholder "out"}/libexec/rerdp"' \
       --replace-fail '"/usr/bin/rerdp"' '"${placeholder "out"}/bin/rerdp"' \
       --replace-fail '"/usr/share/polkit-1/actions/org.rerdp.policy"' '"${placeholder "out"}/share/polkit-1/actions/org.rerdp.policy"' \
-      --replace-fail '"/usr/share/polkit-1/actions/org.rerdp.profiles.policy"' '"${placeholder "out"}/share/polkit-1/actions/org.rerdp.profiles.policy"'
+      --replace-fail '"/usr/share/polkit-1/actions/org.rerdp.profiles.policy"' '"${placeholder "out"}/share/polkit-1/actions/org.rerdp.profiles.policy"' \
+      --replace-fail '"/etc/polkit-1/rules.d/50-rerdp-sessions.rules"' '"${placeholder "out"}/share/polkit-1/rules.d/50-rerdp-sessions.rules"'
 
     substituteInPlace src/rerdp/client.py \
       --replace-fail $'    if os.path.exists(prod) and shutil.which("pkexec") and os.geteuid() != 0:\n        return ["pkexec", prod]' $'    pkexec = "/run/wrappers/bin/pkexec" if os.path.exists("/run/wrappers/bin/pkexec") else shutil.which("pkexec")\n    if os.path.exists(prod) and pkexec and os.geteuid() != 0:\n        return [pkexec, prod]'
@@ -228,6 +229,7 @@ stdenv.mkDerivation (finalAttrs: {
         install -Dm644 data/org.rerdp.ReRdp.svg $out/share/icons/hicolor/scalable/apps/org.rerdp.ReRdp.svg
         install -Dm644 data/org.rerdp.policy $out/share/polkit-1/actions/org.rerdp.policy
         install -Dm644 data/org.rerdp.profiles.policy $out/share/polkit-1/actions/org.rerdp.profiles.policy
+        install -Dm644 data/50-rerdp-sessions.rules $out/share/polkit-1/rules.d/50-rerdp-sessions.rules
 
         runHook postInstall
   '';
