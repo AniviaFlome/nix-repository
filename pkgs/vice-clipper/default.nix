@@ -101,6 +101,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonImportsCheck = [ "vice" ];
 
+  # Upstream pyproject.toml names the package "vice", while this derivation
+  # uses "vice-clipper" to avoid colliding with pkgs.vice.
+  dontCheckPythonMetadata = true;
+
   passthru = {
     updateScript = nix-update-script { };
     tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
