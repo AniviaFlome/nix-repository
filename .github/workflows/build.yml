@@ -11,24 +11,25 @@ on:
     # https://www.random.org/clock-times/?num=1&earliest=01%3A00&latest=08%3A00&interval=5&format=html&rnd=new
     - cron: "15 6 * * *"
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CACHIX_NAME: aniviaflome-nix-repository
+  CACHIX_PUBLIC_KEY: aniviaflome-nix-repository.cachix.org-1:YZ171PfX+xoe8k0j1mZ/fRKrCyfa7a0Q8CbIz1yZ+S8=
+  NUR_REPO: aniviaflome
+
 jobs:
   tests:
+    timeout-minutes: 60
     strategy:
+      fail-fast: false
       matrix:
-        # Set this to notify the global nur package registry that changes are
-        # available.
-        #
-        # The repo name as used in
-        # https://github.com/nix-community/NUR/blob/master/repos.json
-        nurRepo:
-          - aniviaflome
-        # Set this to cache your build results in cachix for faster builds
-        # in CI and for everyone who uses your cache.
-        #
-        # Format: Your cachix cache host name without the ".cachix.org" suffix.
-        # Example: mycache (for mycache.cachix.org)
-        cachixName:
-          - aniviaflome-nix-repository
         nixPath:
           - nixpkgs=channel:nixpkgs-unstable
           - nixpkgs=channel:nixos-unstable
@@ -43,14 +44,15 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+            extra-substituters = https://${{ env.CACHIX_NAME }}.cachix.org
+            extra-trusted-public-keys = ${{ env.CACHIX_PUBLIC_KEY }}
       - name: Show nixpkgs version
         run: nix-instantiate --eval -E '(import <nixpkgs> {}).lib.version'
-      - name: Setup cachix
+      - name: Setup cachix (push)
         uses: cachix/cachix-action@v17
-        # Don't replace <YOUR_CACHIX_NAME> here!
-        if: ${{ matrix.cachixName != '<YOUR_CACHIX_NAME>' }}
+        if: github.event_name != 'pull_request'
         with:
-          name: ${{ matrix.cachixName }}
+          name: ${{ env.CACHIX_NAME }}
           signingKey: "${{ secrets.CACHIX_SIGNING_KEY }}"
           authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
       - name: Check evaluation
@@ -63,12 +65,12 @@ jobs:
             -I nixpkgs=$(nix-instantiate --find-file nixpkgs) \
             -I $PWD
       - name: Build nix packages
-        run: nix shell -f '<nixpkgs>' nix-build-uncached -c nix-build-uncached ci.nix -A cacheOutputs
+        run: nix shell -f '<nixpkgs>' nix-build-uncached -c nix-build-uncached -build-flags "--keep-going" ci.nix -A cacheOutputs
       - name: Trigger NUR update
-        # Don't replace <YOUR_REPO_NAME> here!
-        if: ${{ matrix.nurRepo != '<YOUR_REPO_NAME>' }}
-        run: curl -XPOST "https://nur-update.nix-community.org/update?repo=${{ matrix.nurRepo }}"
+        if: github.event_name != 'pull_request' && matrix.nixPath == 'nixpkgs=channel:nixos-unstable'
+        run: curl -fsS -X POST "https://nur-update.nix-community.org/update?repo=${{ env.NUR_REPO }}"
   checks:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -80,6 +82,8 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+            extra-substituters = https://${{ env.CACHIX_NAME }}.cachix.org
+            extra-trusted-public-keys = ${{ env.CACHIX_PUBLIC_KEY }}
       - name: Flake check (eval)
         run: nix flake check --no-build --show-trace
       - name: Check formatting
@@ -87,4 +91,4 @@ jobs:
       - name: Run updater unit tests
         run: nix shell -f '<nixpkgs>' python3Packages.pytest -c pytest scripts/test_update.py -v
       - name: Build free mpvScripts
-        run: nix-build --no-out-link ci.nix -A mpvScriptOutputs
+        run: nix-build --no-out-link --keep-going ci.nix -A mpvScriptOutputs

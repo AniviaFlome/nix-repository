@@ -6,8 +6,12 @@ on:
 permissions:
   contents: write
   pull-requests: write
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 jobs:
   update:
+    timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -16,6 +20,8 @@ jobs:
           nix_path: nixpkgs=channel:nixos-unstable
           extra_nix_config: |
             experimental-features = nix-command flakes
+            extra-substituters = https://aniviaflome-nix-repository.cachix.org
+            extra-trusted-public-keys = aniviaflome-nix-repository.cachix.org-1:YZ171PfX+xoe8k0j1mZ/fRKrCyfa7a0Q8CbIz1yZ+S8=
       - name: Update packages
         id: update
         continue-on-error: true
