@@ -25,13 +25,13 @@ let
 in
 buildLua {
   pname = "subtitle-translate";
-  version = "0-unstable-2026-12-30";
+  version = "0-unstable-2026-12-31";
 
   src = fetchFromGitHub {
     owner = "AniviaFlome";
     repo = "mpv-scripts";
-    rev = "41a717834f37e67d376cc01c83881cc2c433e5c7";
-    hash = "sha256-4PRjSWc9jsH9zCkYsA7hp4qW5z+yNiHjar6BQ5lsG0I=";
+    rev = "7d189ee0abbc817802c103984b337fb678313f6c";
+    hash = "sha256-JOpj1+h16CbvKvmVQ1TVBu17Ms0qiP4sZuZi3toa8GI=";
   };
 
   runtime-dependencies = lib.optional withTesseract tesseract ++ lib.optional withPythonOCR pythonOCR;

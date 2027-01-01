@@ -8,13 +8,13 @@
 
 buildLua {
   pname = "anilist-updater";
-  version = "1.1.0-unstable-2026-12-26";
+  version = "1.1.0-unstable-2026-12-31";
 
   src = fetchFromGitHub {
     owner = "AzuredBlue";
     repo = "mpv-anilist-updater";
-    rev = "35fdf1a2c02fb6174cdddabf078c80933742cdd8";
-    hash = "sha256-NwAzhXF0Zs2CULTVUPPO3jooiMRHRcFP03lLv0B/LME=";
+    rev = "73f6515f5e0b88c966ffcbb357b2de302fb9ad0e";
+    hash = "sha256-DF61aJscaIqHyLbSEmACH7liyvzvBFJXlk5rg+ZUXOk=";
   };
 
   installPhase = ''
