@@ -29,15 +29,15 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "agent-workspace-linux";
-  version = "0.8.3";
+  version = "0.9.1";
 
   src =
     let
       arch =
         if stdenv.hostPlatform.isAarch64 then "aarch64-unknown-linux-gnu" else "x86_64-unknown-linux-gnu";
       hashes = {
-        x86_64-unknown-linux-gnu = "sha256-XKN8xtGUKtsdYGcY3WL5o8MHbYOg9AoxEdca1CGDk+c=";
-        aarch64-unknown-linux-gnu = "sha256-4JRaZvQ33nC0aDmp2P5ykmN8XXN1tmTUbPW1P0bRwQ4=";
+        x86_64-unknown-linux-gnu = "sha256-j4YIIWOhSTrIYQOED4zDQfhn5iW0VGV4SzUOmGUKYHA=";
+        aarch64-unknown-linux-gnu = "sha256-zXIToT5zwe4PPqITgjwgYdr90ME7aMnBJw/enl2wdDs=";
       };
     in
     fetchurl {
@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "agent-sh";
     repo = "agent-workspace-linux";
     rev = "v${finalAttrs.version}";
-    hash = "sha256-85aJLrQsUcEwF/wLtzyI5bRYP1VgFd5cPbkm2MbpuSQ=";
+    hash = "sha256-XR3AwVqNqt4ztuJ1zr9POhNiWtWQB02lhv6R4LqB64M=";
   };
 
   nativeBuildInputs = [
